@@ -26,7 +26,7 @@ fn main() {
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "DRIFT ZERO | Touge Prototype".into(),
-                resolution: (1440.0, 900.0).into(),
+                resolution: (1440.0_f32, 900.0_f32).into(),
                 present_mode: bevy::window::PresentMode::AutoVsync,
                 ..default()
             }),
@@ -120,11 +120,11 @@ fn setup(
     }
 
     // Mountain slopes and stylized pine forest around the road.
-    for x in -9..=9 {
+    for x in -9_i32..=9 {
         for z in -8..=8 {
             let px = x as f32 * 13.0 + ((z * 7) % 5) as f32 * 1.8;
             let pz = z as f32 * 14.0 + ((x * 3) % 7) as f32 * 1.5;
-            if (px < 42.0 && px > -24.0 && pz < 31.0 && pz > -25.0) { continue; }
+            if px < 42.0 && px > -24.0 && pz < 31.0 && pz > -25.0 { continue; }
             let h = 4.0 + ((x * 13 + z * 17).abs() % 9) as f32;
             commands.spawn(PbrBundle {
                 mesh: meshes.add(Cylinder::new(0.28, 2.2)),
@@ -133,7 +133,7 @@ fn setup(
                 ..default()
             });
             commands.spawn(PbrBundle {
-                mesh: meshes.add(Cone::new(2.4, h)),
+                mesh: meshes.add(Cone { radius: 2.4, height: h }),
                 material: tree_mat.clone(),
                 transform: Transform::from_xyz(px, 1.7 + h * 0.35, pz),
                 ..default()
